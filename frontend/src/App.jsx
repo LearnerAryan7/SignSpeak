@@ -905,16 +905,43 @@ function AuthGate({ onAuthenticated }) {
 
 export default function App() {
   const [user, setUser] = useState(null);
-  const [checking, setChecking] = useState(Boolean(localStorage.getItem('signspeak.authToken')));
+  const [checking, setChecking] = useState(true);
+
   useEffect(() => {
-    const token = localStorage.getItem('signspeak.authToken');
-    if (!token) { setChecking(false); return; }
-    fetch(`${AUTH_API}/me`, { headers: { Authorization: `Bearer ${token}` } })
-      .then(async response => { if (!response.ok) throw new Error('Session expired'); return response.json(); })
-      .then(data => setUser(data.user))
-      .catch(() => { localStorage.removeItem('signspeak.authToken'); setUser(null); })
-      .finally(() => setChecking(false));
+    let cancelled = false;
+
+    const checkSession = async () => {
+      const token = localStorage.getItem('signspeak.authToken');
+
+      if (!token) {
+        if (!cancelled) setChecking(false);
+        return;
+      }
+
+      try {
+        const response = await fetch(`${AUTH_API}/me`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+
+        if (!response.ok) throw new Error('Session expired');
+
+        const data = await response.json();
+        if (!cancelled) setUser(data.user);
+      } catch {
+        localStorage.removeItem('signspeak.authToken');
+        if (!cancelled) setUser(null);
+      } finally {
+        if (!cancelled) setChecking(false);
+      }
+    };
+
+    checkSession();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
+
   if (checking) return <div className="auth-screen"><p>Checking your session…</p></div>;
   if (!user) return <AuthGate onAuthenticated={setUser} />;
   return <Workspace onLogout={() => { localStorage.removeItem('signspeak.authToken'); setUser(null); }} />;
