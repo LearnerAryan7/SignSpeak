@@ -506,7 +506,7 @@ function SettingsPage({ settings, onChange, onReset }) {
         <div className="settings-row">
           <div>
             <h3>Gesture service</h3>
-            <p>Python FastAPI + MediaPipe at http://127.0.0.1:8000</p>
+            <p>Python FastAPI + MediaPipe at https://signspeak-pt2p.onrender.com</p>
           </div>
           <span className="page-badge">HELLO · YES · NO · THANK YOU</span>
         </div>
@@ -835,7 +835,7 @@ function Workspace({ onLogout }) {
 }
 
 
-const AUTH_API = 'http://127.0.0.1:8000/api/auth';
+const AUTH_API = 'https://signspeak-pt2p.onrender.com/api/auth';
 
 function AuthGate({ onAuthenticated }) {
   const [mode, setMode] = useState('login');

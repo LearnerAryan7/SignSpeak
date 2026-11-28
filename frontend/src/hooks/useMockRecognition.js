@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 const GESTURE_API =
-  'http://127.0.0.1:8000/api/gesture/recognize';
+  'https://signspeak-pt2p.onrender.com/api/gesture/recognize';
 
 const KNOWN_GESTURES = new Set([
   'HELLO',
