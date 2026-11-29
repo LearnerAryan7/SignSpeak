@@ -1,5 +1,10 @@
 # SignSpeak — Sign Language & Speech-to-Text Classroom Assistant
 
+Team Member
+1. Aryan 
+2. GuruTej Pratap
+3. Satya
+
 A classroom accessibility dashboard built with **Next.js App Router and React** that turns the teacher's **speech** and students'
 **sign gestures** into one live caption stream.
 
